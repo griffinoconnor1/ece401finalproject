@@ -1,0 +1,6 @@
+build/
+m5out*/
+*_sweep_out/
+*.o
+*.pyc
+__pycache__/
