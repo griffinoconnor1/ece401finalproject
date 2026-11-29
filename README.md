@@ -67,6 +67,7 @@ Note: The following commands must be run from the root '~\gem5' directory follow
         ./build/RISCV/gem5.opt --remote-gdb-port=0 -d m5out_perc \
             run.py --bp=perceptron --n-perc=141 --h-len=28 --thresh=68 --cmd=./gcc_sim
         ```
+
     * Gshare (Memory Allocation = 4KB, Global Predictor Size = 16384, Counter Bits = 2)
 
         ```bash
@@ -78,6 +79,12 @@ Note: The following commands must be run from the root '~\gem5' directory follow
         ```bash
         ./build/RISCV/gem5.opt --remote-gdb-port=0 -d m5out_bimode \
             run.py --bp=bimode --global-size=4096 --choice-size=4096 --cmd=./gcc_sim
+        ```
+    
+    * Output Simulation Stats for Perceptron, Bi-mode, and Gshare at 4KB Memory Budget
+
+        ```bash
+        grep -E "system\.cpu\.ipc|branchPred\.condPredicted|branchPred\.condIncorrect" m5out_*/stats.txt
         ```
 
 2. Complete Test Suite (3 Predictors * 5 Benchmarks in Suite * 7 Memory Allocation Sizes = 105 Tests Total)
